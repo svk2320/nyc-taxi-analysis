@@ -1,0 +1,57 @@
+{
+  "run_date": "2026-06-17T10:47:14.531102",
+  "summary": {
+    "total": 9,
+    "passed": 2,
+    "failed": 0,
+    "warned": 0,
+    "info": 7
+  },
+  "results": [
+    {
+      "test": "Rows in trips_raw (before)",
+      "result": "INFO",
+      "value": "2,964,624"
+    },
+    {
+      "test": "trips_clean created",
+      "result": "PASS",
+      "value": "ok"
+    },
+    {
+      "test": "taxi_zones placeholders fixed",
+      "result": "PASS",
+      "value": "ok"
+    },
+    {
+      "test": "Rows remaining",
+      "result": "INFO",
+      "value": "2,713,563"
+    },
+    {
+      "test": "Avg fare ($)",
+      "result": "INFO",
+      "value": "18.40"
+    },
+    {
+      "test": "Avg distance (mi)",
+      "result": "INFO",
+      "value": "3.30"
+    },
+    {
+      "test": "Avg duration (min)",
+      "result": "INFO",
+      "value": "15.0"
+    },
+    {
+      "test": "Airport trips",
+      "result": "INFO",
+      "value": "226,443"
+    },
+    {
+      "test": "Rows dropped during cleaning",
+      "result": "INFO",
+      "value": "251,061 (8.47%)"
+    }
+  ]
+}

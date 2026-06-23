@@ -1,0 +1,157 @@
+{
+  "run_date": "2026-06-17T08:49:04.385900",
+  "summary": {
+    "total": 29,
+    "passed": 9,
+    "failed": 9,
+    "warned": 1,
+    "info": 10
+  },
+  "results": [
+    {
+      "test": "Trips outside Jan 2024",
+      "result": "FAIL",
+      "value": 18
+    },
+    {
+      "test": "Earliest pickup datetime",
+      "result": "INFO",
+      "value": "2002-12-31 22:59:39"
+    },
+    {
+      "test": "Latest pickup datetime",
+      "result": "INFO",
+      "value": "2024-02-01 00:01:15"
+    },
+    {
+      "test": "Negative fare_amount",
+      "result": "FAIL",
+      "value": 37448
+    },
+    {
+      "test": "Zero fare_amount",
+      "result": "FAIL",
+      "value": 893
+    },
+    {
+      "test": "Negative total_amount",
+      "result": "FAIL",
+      "value": 35504
+    },
+    {
+      "test": "Negative tip_amount",
+      "result": "FAIL",
+      "value": 102
+    },
+    {
+      "test": "Zero passenger_count",
+      "result": "FAIL",
+      "value": 31465
+    },
+    {
+      "test": "Null passenger_count",
+      "result": "FAIL",
+      "value": 140162
+    },
+    {
+      "test": "passenger_count > 9",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Zero trip_distance",
+      "result": "FAIL",
+      "value": 60371
+    },
+    {
+      "test": "trip_distance > 200 miles",
+      "result": "FAIL",
+      "value": 31
+    },
+    {
+      "test": "Max trip_distance",
+      "result": "INFO",
+      "value": "312722.3"
+    },
+    {
+      "test": "99th pct distance",
+      "result": "INFO",
+      "value": "20.0"
+    },
+    {
+      "test": "PULocationID not in taxi_zones",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "DOLocationID not in taxi_zones",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Total zones",
+      "result": "INFO",
+      "value": "265"
+    },
+    {
+      "test": "Null LocationID",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Null Borough",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Null Zone",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Null service_zone",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Duplicate LocationID",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "payment_type not in (0\u20136)",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Fully duplicate rows",
+      "result": "WARN",
+      "value": 413
+    },
+    {
+      "test": "Total rows",
+      "result": "INFO",
+      "value": "2964624"
+    },
+    {
+      "test": "Min date",
+      "result": "INFO",
+      "value": "2002-12-31 22:59:39"
+    },
+    {
+      "test": "Max date",
+      "result": "INFO",
+      "value": "2024-02-01 00:01:15"
+    },
+    {
+      "test": "Avg fare ($)",
+      "result": "INFO",
+      "value": "18.18"
+    },
+    {
+      "test": "Avg distance (mi)",
+      "result": "INFO",
+      "value": "3.65"
+    }
+  ]
+}
