@@ -63,7 +63,7 @@ Each answer must be traceable to a specific, reproducible query or test — not 
 ## 5. Deliverables Agreed With Stakeholder
 
 - A written findings report answering the questions above ([`business_insights_report.md`](business_insights_report.md))
-- A set of concrete, actionable recommendations operations can act on immediately ([README — Business Recommendations](../README.md#-recommendations))
+- A set of concrete, actionable recommendations operations can act on immediately ([README — So What Should the Fleet Actually Do?](../README.md#so-what-should-the-fleet-actually-do))
 - A dashboard operations can refer back to without needing to re-run the analysis (Power BI, 5 pages)
 - A documented data quality assessment, so operations understands the limitations of any number they're given ([`data_quality_report.md`](data_quality_report.md))
 
@@ -75,4 +75,4 @@ Each answer must be traceable to a specific, reproducible query or test — not 
 
 ---
 
-_This document defines the scope agreed before analysis began. See [`business_insights_report.md`](business_insights_report.md) for the findings delivered against this scope, and [`architecture_report.md`](architecture_report.md) for technical implementation detail._
+_This document defines the scope agreed before analysis began. See [`business_insights_report.md`](business_insights_report.md) for the findings delivered against this scope, and [`technical_overview.md`](technical_overview.md) for technical implementation detail._

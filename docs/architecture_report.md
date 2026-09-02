@@ -54,7 +54,7 @@ load_raw.py → assumption_test.py → clean.py → dbt run → dbt test → Pow
 
 ## Architecture Highlights
 
-- ~2.96M raw trip records for January 2024, ~87% retained after cleaning
+- ~2.96M raw trip records for January 2024, ~91.5% retained after cleaning
 - PostgreSQL as the single warehouse for raw, cleaned, staging, and mart data
 - SQL-only cleaning layer — zero Python memory overhead (`CREATE TABLE AS SELECT`)
 - dbt-managed staging/mart layer with 14 schema tests, all passing
@@ -93,46 +93,46 @@ This project is an end-to-end analytics pipeline covering ~2.96 million NYC Yell
 
 ## Tech Stack
 
-| Layer | Tool | Role |
-|---|---|---|
-| Language | Python | Ingestion, cleaning orchestration, validation, notebooks |
-| Database | PostgreSQL | Single warehouse for raw, clean, staging, and mart tables |
-| Transformation | dbt-core + dbt-postgres | Staging and mart layer, schema testing |
-| ORM / DB Driver | SQLAlchemy | Python ↔ PostgreSQL connection layer |
-| Data Loading | pandas | Parquet/CSV ingestion into PostgreSQL via `to_sql` |
-| Statistical Analysis | SciPy | Pearson correlation, Shapiro-Wilk, Welch's t-test |
-| Visualization (Notebooks) | Plotly Express / Graph Objects | Exploratory and statistical charts |
-| Visualization (Dashboard) | Power BI Desktop | Final 5-page reporting dashboard |
-| Environment | Conda | Local development environment |
+| Layer                     | Tool                           | Role                                                      |
+| ------------------------- | ------------------------------ | --------------------------------------------------------- |
+| Language                  | Python                         | Ingestion, cleaning orchestration, validation, notebooks  |
+| Database                  | PostgreSQL                     | Single warehouse for raw, clean, staging, and mart tables |
+| Transformation            | dbt-core + dbt-postgres        | Staging and mart layer, schema testing                    |
+| ORM / DB Driver           | SQLAlchemy                     | Python ↔ PostgreSQL connection layer                      |
+| Data Loading              | pandas                         | Parquet/CSV ingestion into PostgreSQL via `to_sql`        |
+| Statistical Analysis      | SciPy                          | Pearson correlation, Shapiro-Wilk, Welch's t-test         |
+| Visualization (Notebooks) | Plotly Express / Graph Objects | Exploratory and statistical charts                        |
+| Visualization (Dashboard) | Power BI Desktop               | Final 5-page reporting dashboard                          |
+| Environment               | Conda                          | Local development environment                             |
 
 ---
 
 ## Scale
 
-| Metric | Value |
-|---|---|
-| Raw Trip Records | 2,964,624 |
-| Cleaned Trip Records | ~2.6–2.71M |
-| Retention Rate | ~87% |
-| Taxi Zones | 265 |
-| Period Covered | January 2024 |
-| Mart Tables | 3 |
-| dbt Schema Tests | 14 |
-| Assumption Tests | 29 |
+| Metric               | Value        |
+| -------------------- | ------------ |
+| Raw Trip Records     | 2,964,624    |
+| Cleaned Trip Records | 2,713,563    |
+| Retention Rate       | ~91.5%       |
+| Taxi Zones           | 265          |
+| Period Covered       | January 2024 |
+| Mart Tables          | 3            |
+| dbt Schema Tests     | 14           |
+| Assumption Tests     | 29           |
 
 ---
 
 ## Data Quality Results
 
-| Check | Result |
-|---|---|
-| PULocationID / DOLocationID referential integrity | 100% (0 broken FKs) |
-| Null LocationID / Borough / Zone / service_zone | 0 (after patch) |
-| Duplicate LocationID (taxi_zones) | 0 |
-| payment_type outside accepted range (0–6) | 0 |
-| Fully duplicate trip rows | 413 (0.014% — WARN, not dropped) |
-| Assumption Tests | 9 Pass / 9 Fail / 1 Warn (failures are expected raw-data issues, resolved by cleaning) |
-| dbt Schema Tests | 14 Pass / 0 Fail |
+| Check                                             | Result                                                                                 |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| PULocationID / DOLocationID referential integrity | 100% (0 broken FKs)                                                                    |
+| Null LocationID / Borough / Zone / service_zone   | 0 (after patch)                                                                        |
+| Duplicate LocationID (taxi_zones)                 | 0                                                                                      |
+| payment_type outside accepted range (0–6)         | 0                                                                                      |
+| Fully duplicate trip rows                         | 413 (0.014% — WARN, not dropped)                                                       |
+| Assumption Tests                                  | 9 Pass / 9 Fail / 1 Warn (failures are expected raw-data issues, resolved by cleaning) |
+| dbt Schema Tests                                  | 14 Pass / 0 Fail                                                                       |
 
 > Note: the 9 "FAIL" results in assumption testing are not pipeline defects — they are the expected discovery of dirty raw data (negative fares, null passenger counts, etc.) that the cleaning layer subsequently filters out. See the Data Quality Documentation report for full detail.
 
@@ -142,14 +142,14 @@ This project is an end-to-end analytics pipeline covering ~2.96 million NYC Yell
 
 The warehouse follows a layered analytics architecture, entirely within a single PostgreSQL database:
 
-| Layer | Tables | Description |
-|---|---|---|
-| Raw Layer | `trips_raw`, `taxi_zones` | Raw ingested data — no transformations |
-| Cleaned Layer | `trips_clean` | SQL-filtered, derived-column-enriched table (Python-built, not dbt) |
-| Staging Layer | `stg_trips` | dbt view — renamed columns, standardized interface for marts |
-| Presentation Layer | `mart_*` | dbt tables — pre-aggregated, BI-ready |
+| Layer              | Tables                    | Description                                                         |
+| ------------------ | ------------------------- | ------------------------------------------------------------------- |
+| Raw Layer          | `trips_raw`, `taxi_zones` | Raw ingested data — no transformations                              |
+| Cleaned Layer      | `trips_clean`             | SQL-filtered, derived-column-enriched table (Python-built, not dbt) |
+| Staging Layer      | `stg_trips`               | dbt view — renamed columns, standardized interface for marts        |
+| Presentation Layer | `mart_*`                  | dbt tables — pre-aggregated, BI-ready                               |
 
-Unlike a star-schema project with separate dimension and fact tables, this pipeline uses a single denormalized cleaned table (`trips_clean`) with zone names joined in directly via `LEFT JOIN`. This is appropriate at this scale (~2.6M rows, one dataset) — a full dimensional model would add join complexity without a performance or modeling benefit here.
+Unlike a star-schema project with separate dimension and fact tables, this pipeline uses a single denormalized cleaned table (`trips_clean`) with zone names joined in directly via `LEFT JOIN`. This is appropriate at this scale (2,713,563 rows, one dataset) — a full dimensional model would add join complexity without a performance or modeling benefit here.
 
 ---
 
@@ -190,10 +190,10 @@ NYC TLC Open Data
 
 ## Data Sources
 
-| Source | Format | Table Created | Notes |
-|---|---|---|---|
-| NYC TLC — Yellow Taxi Trip Records, Jan 2024 | Parquet | `trips_raw` | 2,964,624 rows; loaded in 50,000-row chunks |
-| NYC TLC — Taxi Zone Lookup | CSV | `taxi_zones` | 265 zones; LocationIDs 264/265 are TLC placeholders, patched to `'Unknown'` |
+| Source                                       | Format  | Table Created | Notes                                                                       |
+| -------------------------------------------- | ------- | ------------- | --------------------------------------------------------------------------- |
+| NYC TLC — Yellow Taxi Trip Records, Jan 2024 | Parquet | `trips_raw`   | 2,964,624 rows; loaded in 50,000-row chunks                                 |
+| NYC TLC — Taxi Zone Lookup                   | CSV     | `taxi_zones`  | 265 zones; LocationIDs 264/265 are TLC placeholders, patched to `'Unknown'` |
 
 ---
 
@@ -221,16 +221,16 @@ Each check is logged with a PASS/FAIL/WARN/INFO status and saved to a timestampe
 
 **Filtering rules applied in the `WHERE` clause:**
 
-| Rule | Rationale |
-|---|---|
-| `tpep_pickup_datetime` within Jan 2024 | Excludes 18 stale/out-of-window timestamp records |
-| `fare_amount > 0` | Excludes negative and zero fares (non-positive is not a valid metered charge) |
-| `total_amount > 0` | Excludes negative totals |
-| `tip_amount >= 0` | Tips are non-negative by definition |
-| `passenger_count IS NOT NULL AND > 0` | Null/zero occupancy is unusable for passenger-level analysis |
-| `trip_distance > 0 AND <= 200` | Excludes zero-distance meter errors and GPS-rollover outliers (max raw value: 312,722 miles) |
-| `trip_duration_min BETWEEN 1 AND 300` | Excludes instant trips and trips over 5 hours |
-| `speed_mph <= 100` | Excludes physically implausible speeds for NYC traffic |
+| Rule                                   | Rationale                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `tpep_pickup_datetime` within Jan 2024 | Excludes 18 stale/out-of-window timestamp records                                            |
+| `fare_amount > 0`                      | Excludes negative and zero fares (non-positive is not a valid metered charge)                |
+| `total_amount > 0`                     | Excludes negative totals                                                                     |
+| `tip_amount >= 0`                      | Tips are non-negative by definition                                                          |
+| `passenger_count IS NOT NULL AND > 0`  | Null/zero occupancy is unusable for passenger-level analysis                                 |
+| `trip_distance > 0 AND <= 200`         | Excludes zero-distance meter errors and GPS-rollover outliers (max raw value: 312,722 miles) |
+| `trip_duration_min BETWEEN 1 AND 300`  | Excludes instant trips and trips over 5 hours                                                |
+| `speed_mph <= 100`                     | Excludes physically implausible speeds for NYC traffic                                       |
 
 **Derived columns computed in the same statement:** `trip_duration_min`, `hour_of_day`, `day_of_week`, `day_num`, `trip_date`, `speed_mph`, `is_airport_trip`, `tip_pct`, plus `pu_borough`/`pu_zone`/`do_borough`/`do_zone` via `LEFT JOIN` to `taxi_zones`.
 
@@ -246,10 +246,10 @@ dbt owns all transformation logic from `trips_clean` onward. Python's role ends 
 
 ### Materialization Strategy
 
-| Layer | Materialization | Reason |
-|---|---|---|
-| Staging (`stg_trips`) | View | No storage cost; always reflects the latest `trips_clean` data |
-| Marts (`mart_*`) | Table | Pre-computed and stored for fast Power BI reads |
+| Layer                 | Materialization | Reason                                                         |
+| --------------------- | --------------- | -------------------------------------------------------------- |
+| Staging (`stg_trips`) | View            | No storage cost; always reflects the latest `trips_clean` data |
+| Marts (`mart_*`)      | Table           | Pre-computed and stored for fast Power BI reads                |
 
 ### Staging Layer
 
@@ -261,11 +261,11 @@ dbt owns all transformation logic from `trips_clean` onward. Python's role ends 
 
 All three marts are built from `stg_trips` via `ref()` and materialized as tables.
 
-| Model | Grain | Rows | Business Question |
-|---|---|---|---|
-| `mart_hourly_trips` | hour of day | 24 | How do trip volume and revenue vary by hour, and what's the running cumulative total? |
-| `mart_zone_performance` | pickup zone | ~251 | Which zones generate the most pickups and revenue, and how do they rank? |
-| `mart_tip_analysis` | hour × day-of-week × payment_type × pickup zone | ~46,723 | How does tipping behavior vary by time, payment method, and zone, relative to each zone's average? |
+| Model                   | Grain                                           | Rows    | Business Question                                                                                  |
+| ----------------------- | ----------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| `mart_hourly_trips`     | hour of day                                     | 24      | How do trip volume and revenue vary by hour, and what's the running cumulative total?              |
+| `mart_zone_performance` | pickup zone                                     | ~251    | Which zones generate the most pickups and revenue, and how do they rank?                           |
+| `mart_tip_analysis`     | hour × day-of-week × payment_type × pickup zone | ~46,723 | How does tipping behavior vary by time, payment method, and zone, relative to each zone's average? |
 
 **Window functions used:**
 
@@ -289,15 +289,15 @@ No custom SQL-based dbt tests are used in this project — all validation is sch
 
 Seven Jupyter notebooks form the analytical narrative, run in sequence and reading from PostgreSQL (raw tables for exploration, `stg_trips` and `mart_*` for downstream analysis):
 
-| Notebook | Focus |
-|---|---|
-| 00_explore.ipynb | Initial schema exploration, null/distribution overview |
-| 01_profile.ipynb | Deep column profiling, source for the data quality report |
-| 02_cleaning.ipynb | Documents and validates the cleaning rules applied in `clean.py` |
-| 03_revenue_analysis.ipynb | Overall revenue and trip volume KPIs |
-| 04_time_analysis.ipynb | Hourly/daily demand patterns, peak vs. off-peak speed |
-| 05_zone_analysis.ipynb | Borough and zone-level pickup/revenue performance |
-| 06_tip_analysis.ipynb | Tipping behavior by hour, zone, and payment type |
+| Notebook                      | Focus                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| 00_explore.ipynb              | Initial schema exploration, null/distribution overview                           |
+| 01_profile.ipynb              | Deep column profiling, source for the data quality report                        |
+| 02_cleaning.ipynb             | Documents and validates the cleaning rules applied in `clean.py`                 |
+| 03_revenue_analysis.ipynb     | Overall revenue and trip volume KPIs                                             |
+| 04_time_analysis.ipynb        | Hourly/daily demand patterns, peak vs. off-peak speed                            |
+| 05_zone_analysis.ipynb        | Borough and zone-level pickup/revenue performance                                |
+| 06_tip_analysis.ipynb         | Tipping behavior by hour, zone, and payment type                                 |
 | 07_statistical_analysis.ipynb | Hypothesis testing — Pearson correlation, Shapiro-Wilk normality, Welch's t-test |
 
 Statistical testing uses SciPy; all charts use Plotly Express and Plotly Graph Objects. Key statistical finding: airport trips carry a statistically significant fare premium over regular trips (Welch's t-test, p < 0.05), and fare/distance distributions are confirmed non-normal (right-skewed), which informs why medians and IQR-based outlier detection are preferred over means and Z-scores throughout the analysis.
@@ -306,17 +306,17 @@ Statistical testing uses SciPy; all charts use Plotly Express and Plotly Graph O
 
 ## Visualization Layer (Power BI)
 
-The Power BI dashboard (`nyc-taxi-analysis.pbix`) connects to the three PostgreSQL mart tables (`mart_hourly_trips`, `mart_zone_performance`, `mart_tip_analysis`) rather than to raw or staging data, keeping the dashboard's data volume small (24 + ~251 + ~46,723 rows total, versus ~2.6M at the trip grain).
+The Power BI dashboard (`nyc-taxi-analysis.pbix`) connects to the three PostgreSQL mart tables (`mart_hourly_trips`, `mart_zone_performance`, `mart_tip_analysis`) rather than to raw or staging data, keeping the dashboard's data volume small (24 + ~251 + ~46,723 rows total, versus 2,713,563 at the trip grain).
 
 **Dashboard pages** (per `dashboard/images/`):
 
-| Page | Likely Mart(s) Used |
-|---|---|
-| 01 — Revenue Overview | mart_hourly_trips, mart_zone_performance |
-| 02 — Time Patterns | mart_hourly_trips |
-| 03 — Zone Analysis | mart_zone_performance |
-| 04 — Tip Analysis | mart_tip_analysis |
-| 05 — Statistical Summary | mart_hourly_trips, mart_tip_analysis |
+| Page                     | Likely Mart(s) Used                      |
+| ------------------------ | ---------------------------------------- |
+| 01 — Revenue Overview    | mart_hourly_trips, mart_zone_performance |
+| 02 — Time Patterns       | mart_hourly_trips                        |
+| 03 — Zone Analysis       | mart_zone_performance                    |
+| 04 — Tip Analysis        | mart_tip_analysis                        |
+| 05 — Statistical Summary | mart_hourly_trips, mart_tip_analysis     |
 
 A `.pbit` template file is also maintained alongside the `.pbix` for distribution without embedded data, and a PDF export of the dashboard is kept under `dashboard/` for sharing outside Power BI.
 
@@ -362,7 +362,7 @@ There is no single entry-point command (e.g. a Makefile target or Airflow DAG) �
 
 ## Key Design Decisions
 
-**PostgreSQL as the only database.** Unlike a multi-database setup with a separate analytical warehouse and serving layer, this project keeps raw, cleaned, staging, and mart tables in a single PostgreSQL instance. At ~2.6M rows this is well within Postgres's comfortable operating range, and it avoids the operational overhead of running and syncing two database systems for a single-month dataset.
+**PostgreSQL as the only database.** Unlike a multi-database setup with a separate analytical warehouse and serving layer, this project keeps raw, cleaned, staging, and mart tables in a single PostgreSQL instance. At 2,713,563 rows this is well within Postgres's comfortable operating range, and it avoids the operational overhead of running and syncing two database systems for a single-month dataset.
 
 **SQL-based set operations in PostgreSQL are used for cleaning to avoid Python-side memory overhead and to leverage in-database processing at scale (~2.96M rows).** Filtering 2.96M rows in pandas would require loading the full dataset into Python memory. Expressing every filtering rule as a SQL `WHERE` clause inside a single `CREATE TABLE AS SELECT` lets Postgres do the work, keeping Python's memory footprint flat regardless of row count — the explicit motivation noted in `clean.py`'s own comments.
 
@@ -432,6 +432,8 @@ nyc-taxi-analysis/
 │   └── images/                   ← 5 dashboard page screenshots
 │
 └── docs/
+    ├── requirements.md
+    ├── technical_overview.md
     ├── architecture_report.md
     ├── business_insights_report.md
     ├── data_dictionary_report.md

@@ -1,409 +1,149 @@
-# NYC Yellow Taxi Analytics (January 2024)
+# 🚕 NYC Yellow Taxi Analytics
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Warehouse-336791)
-![dbt](https://img.shields.io/badge/dbt-core-orange)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-red)
-![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811)
-![SciPy](https://img.shields.io/badge/SciPy-Statistics-8CAAE6)
-
-> End-to-end analytics pipeline on ~2.96M NYC Yellow Taxi trip records — SQL-based cleaning with zero Python memory overhead, dbt-modeled staging/marts, statistical hypothesis testing, and a Power BI dashboard surfacing demand, revenue, and tipping patterns.
+### Turning 2.71 million trips into a driver positioning strategy
 
 ---
 
-## Project Objective
+## The Business Problem
 
-This project builds a production-style analytics pipeline for NYC Yellow Taxi trip data using a layered data engineering approach (PostgreSQL → dbt → BI).
+A NYC Yellow Taxi fleet had a simple but costly problem: **drivers didn't know when or where to be.**
 
-The primary objective is to transform ~2.96M raw trip records into reliable, analytics-ready datasets using SQL-first processing, and then use statistical analysis and BI modeling to uncover demand patterns, revenue drivers, tipping behavior, and operational inefficiencies.
+Positioning decisions were largely based on habit and gut feeling. Some drivers swore by airport runs, while others avoided them. But nobody could say with confidence whether those instincts were supported by data — or simply taxi folklore passed from driver to driver.
 
-Unlike traditional notebook-only analysis, this project emphasizes:
-- database-first cleaning (zero-RAM SQL filtering inside PostgreSQL)
-- modular transformation using dbt (staging + marts)
-- dual-layer data validation (raw assumption tests + dbt schema tests)
-- BI-optimized modeling for fast dashboard performance
-- statistical validation of business insights using hypothesis testing
+The fleet operations lead needed an answer:
 
-The final goal is to support data-driven decisions for driver positioning, revenue optimization, and demand forecasting using reproducible and auditable data pipelines.
+> _"We're leaving money on the table because drivers don't know where to be at what time. We also don't know if airport runs are actually worth prioritizing. Can you look at the data and tell us where to focus?"_
+
+This project was built to answer that question.
 
 ---
 
-## Quick Summary
+## Project at a Glance
 
-| | |
-|---|---|
-| 📊 **Dataset** | NYC TLC Yellow Taxi Trip Records — January 2024 |
-| 🏢 **Scope** | 2,964,624 raw trips · 265 taxi zones · ~87% retained after cleaning |
-| ⚙️ **Stack** | PostgreSQL · dbt-core · SQLAlchemy · Python · Power BI |
-| 🧠 **Analysis** | Revenue & demand trends · zone performance · tip behavior · hypothesis testing |
-| 📈 **Output** | 5-page Power BI dashboard · 3 dbt marts · 7 analysis notebooks |
-
-> Built as a production-style analytics pipeline simulating real taxi operations intelligence system with layered validation, dbt modeling, and BI delivery.
-
----
-
-## 📏 Project Scale
-
-| Metric | Value |
-|---|---|
-| Raw trip records | 2,964,624 |
-| Cleaned trip records | ~2.6–2.71M |
-| Retention rate | ~87% |
-| Taxi zones | 265 |
-| dbt models | 4 |
-| dbt schema tests | 14 |
-| Assumption tests | 29 |
-| Analytical marts | 3 |
-| Power BI pages | 5 |
-| Analysis notebooks | 7 |
+| Area              | Details                                                         |
+| ----------------- | --------------------------------------------------------------- |
+| Role              | Business / Data Analyst                                         |
+| Dataset           | NYC Yellow Taxi — January 2024                                  |
+| Raw Data          | ~2.96 million trips                                             |
+| Validated Data    | ~2.71 million trips                                             |
+| Business Question | Where and when should drivers position themselves?              |
+| Analysis Focus    | Demand, zone performance, airport trips, fares, and tipping     |
+| Tools             | SQL, Python, dbt, Power BI                                      |
+| Output            | Data-backed operational recommendations + interactive dashboard |
 
 ---
 
-## 🏗️ Architecture
+## The Objective
 
-```text
-   Source
-   (NYC TLC — Parquet + CSV)
-                 │
-                 ▼
-   PostgreSQL Raw Layer
-   (trips_raw, taxi_zones)
-                 │
-                 ▼
-   Assumption Testing
-   (assumption_test.py)
-                 │
-                 ▼
-   SQL Cleaning Layer
-   (clean.py → trips_clean)
-                 │
-                 ▼
-   dbt Staging Layer
-   (stg_trips — view)
-                 │
-                 ▼
-   dbt Mart Layer
-   (mart_* — tables)
-                 │
-                 ▼
-   Power BI Desktop
-   (.pbix dashboard)
-```
+Analyze one month of NYC Yellow Taxi trip data to determine:
 
-**Pipeline sequence**
+- When demand is highest
+- Where high-value trips originate
+- Whether airport trips are genuinely worth prioritizing
+- Whether high-volume zones also generate higher-value trips
+- How fleet operations can use these patterns to improve driver positioning
 
-```text
-load_raw.py → assumption_test.py → clean.py → dbt run → dbt test → Power BI refresh
-```
+Explicitly out of scope: pricing strategy, individual driver coaching, and demand forecasting.
+
+_(Full scoping document: [`docs/requirements.md`](docs/requirements.md))_
 
 ---
 
-## 📌 Quick Navigation
+## The Approach
 
-- 🎯 [What This Project Demonstrates](#-what-this-project-demonstrates)
-- 🌍 [Business Problem](#-business-problem)
-- 💡 [Key Insights](#-key-insights)
-- 📊 [Key Outcomes](#-key-outcomes)
-- 🚀 [Impact](#-impact)
-- 💬 [Recommendations](#-recommendations)
-- 🖼️ [Dashboard Preview](#-dashboard-preview)
-- ▶️ [Pipeline Overview](#-pipeline-overview)
-- ⚙️ [Tech Stack](#-tech-stack)
-- 📂 [Repository Structure](#-repository-structure)
-- 🚀 [Setup](#-setup--running-the-pipeline)
-- 📄 [Documentation](#-documentation)
-- 🔍 [How to Explore This Project](#-how-to-explore-this-project)
+The stakeholder request was translated into a focused analytical problem with clear business questions and success criteria.
 
----
+Before generating insights, the raw data was cleaned and validated. The dataset contained duplicate records, impossible fares, missing values, and unrealistic trip records. Approximately 8.5% of raw records were removed, leaving ~2.71 million trustworthy trips for analysis.
 
-## 🎯 What This Project Demonstrates
+The cleaned data was then organized into purpose-built analytical tables covering:
 
-- Designed an end-to-end analytics pipeline across ingestion, SQL-based validation, dbt modeling, and BI delivery
-- Built a zero-RAM cleaning layer that filters ~2.96M rows entirely inside PostgreSQL via a single `CREATE TABLE AS SELECT`
-- Authored 29 standalone assumption tests against raw data and 14 dbt schema tests against transformed data — two independent validation layers
-- Modeled 3 BI-ready dbt marts using window functions (running totals, ranking, zone-relative comparisons)
-- Performed statistical validation of fare and distance patterns using Pearson correlation, Shapiro-Wilk normality testing, and Welch's t-test
-- Delivered a 5-page Power BI dashboard built entirely on pre-aggregated marts, keeping dashboard query volume in the thousands of rows instead of millions
+- Hourly demand patterns
+- Zone performance
+- Airport trips
+- Revenue and fare behavior
+- Tipping patterns
+
+This allowed business questions to be answered consistently without repeatedly processing millions of raw records.
+
+Key comparisons were validated using statistical tests to distinguish meaningful patterns from random variation.
+
+_(Full technical detail: [`docs/technical_overview.md`](docs/technical_overview.md))_
 
 ---
 
-## 🌍 Business Problem
+## What the Data Actually Said
 
-NYC Yellow Taxi operators and drivers need to understand when, where, and for whom demand is highest in order to position vehicles efficiently and maximize revenue per shift.
+**1. Demand isn't steady — it swings hard.**
+The busiest hour of the day sees over 5× more trips than the quietest hour. A fleet positioned for the evening rush would be heavily oversized during early-morning hours, while insufficient positioning before peak demand could result in missed trip opportunities.
 
-This project answers:
+**2. Airport trips aren't folklore — they're real money.**
+Airport runs are longer, generate higher fares, and produce stronger recorded tips than regular trips. The fare premium was also validated statistically, suggesting airport demand represents a meaningful operational opportunity rather than simply driver perception.
 
-- When does trip demand peak, and how much quieter is the slowest hour by comparison?
-- Which zones and boroughs generate the most pickups and revenue, and do those rankings agree?
-- How does tipping behavior vary by hour, payment type, and zone?
-- Do airport trips represent a meaningfully different — and more profitable — segment than regular trips?
-- Are these patterns statistically significant, or could they be explained by chance?
+**3. Busy zones aren't always the most valuable zones.**
+Some high-traffic pickup areas generate large volumes of short, lower-value trips. Meanwhile, certain lower-volume zones — particularly airport corridors and longer cross-borough routes — generate higher revenue per trip. Volume and value are different games.
 
----
+**4. Manhattan drives most of the business.**
+The majority of pickups and revenue originate from Manhattan. Queens ranks second, with airport traffic playing a significant role in its higher-value trips.
 
-## 💡 Key Insights
+**5. Tipping data has an important blind spot.**
+Only credit card tips are captured in the dataset. Cash tips are not recorded. This means tipping insights reflect only part of total driver earnings and should not be treated as a complete representation of tipping behavior.
 
-1. **Demand swings more than 5× between peak and trough** — the evening peak generates over five times the trip volume of the early-morning quiet hours (~4–5 AM).
-2. **Manhattan dominates Yellow Taxi activity** — it accounts for the overwhelming majority of both pickups and revenue, with Queens a distant second driven largely by JFK and LaGuardia airport traffic.
-3. **Airport trips are a statistically distinct, higher-value segment** — they run longer, cost more, and tip better than regular trips; Welch's t-test confirms the fare premium is significant (p < 0.05).
-4. **Speed and demand move inversely by hour** — the busiest hours are also the slowest (most congested), directly affecting driver revenue per hour worked.
-5. **Fare and distance distributions are right-skewed and non-normal** (Shapiro-Wilk, p < 0.05) — median and percentile metrics are more reliable than averages for benchmarking.
-6. **Tip data only reflects credit card trips** — cash tips are not captured by the TLC system, so all tip-percentage analysis is implicitly credit-card-only.
-7. **High-volume zones are not always high-revenue zones** — some zones earn more revenue than their pickup rank predicts (longer/airport routes), while others are high-volume but lower fare per trip.
+**6. The "average" trip can be misleading.**
+A relatively small number of expensive trips pull the average fare upward. The median — representing the more typical trip — is lower than the average, which matters when setting operational benchmarks and driver expectations.
 
 ---
 
-## 📊 Key Outcomes
+## So What Should the Fleet Actually Do?
 
-- Built an end-to-end analytics pipeline processing ~2.96M raw trip records with zero Python memory overhead during cleaning
-- Implemented 29 standalone assumption tests + 14 dbt schema tests, validating data at both the raw and transformed layers
-- Designed 3 pre-aggregated dbt marts (hourly trips, zone performance, tip analysis) purpose-built for BI consumption
-- Ran 7 sequential Jupyter notebooks covering profiling, cleaning validation, revenue, time, zone, tip, and statistical analysis
-- Confirmed the airport fare premium and distance non-normality using SciPy hypothesis tests
-- Delivered a 5-page Power BI dashboard connected directly to the dbt mart tables
-
----
-
-## 🚀 Impact
-
-This project simulates a real Yellow Taxi operations analytics platform, enabling:
-
-- **Driver positioning strategy** — evidence-based guidance on when and where to position ahead of demand spikes
-- **Revenue segmentation** — treating airport trips as a distinct, higher-value segment for shift planning
-- **Zone-level benchmarking** — separating high-volume zones from high-revenue zones to guide wait-vs-move decisions
-- **Tipping behavior insight** — zone- and time-relative tip benchmarks (`mart_tip_analysis`) for driver incentive design
-- **Data-quality-aware decision-making** — every metric is traceable to a documented cleaning rule, avoiding silent bias from unvalidated raw data
+1. **Position drivers before the evening rush — not after it starts.** Demand ramps up faster than drivers can react. Proactive positioning can reduce missed opportunities during peak periods.
+2. **Treat airport corridors as a separate operational strategy.** Early mornings and late nights near JFK and LaGuardia represent a distinct high-value demand pattern worth prioritizing.
+3. **Don't chase volume blindly.** High trip volume does not necessarily mean higher revenue per trip. Zone positioning should consider both demand volume and trip value.
+4. **Be transparent about the tipping data gap.** Any tip-based incentive analysis based on this dataset reflects credit card tips only and should not be interpreted as total tipping behavior.
+5. **Use the "typical" trip when setting expectations.** Median values provide a more realistic operational benchmark than averages when expensive outliers distort the overall picture.
 
 ---
 
-## 💬 Recommendations
+## See It for Yourself
 
-- Position drivers in high-demand zones *before* the evening peak begins — demand ramps faster than supply can respond
-- Treat airport corridors (JFK, LaGuardia) as a distinct shift strategy given their consistent fare and tip premium
-- Use zone-level fare benchmarks, not just pickup volume, when deciding where to wait for the next ride
-- Benchmark fare and distance using median/percentile metrics rather than averages, given confirmed right-skew
-- Apply IQR-based outlier detection (not Z-score) for fare and distance data quality rules, given non-normal distributions
-- Interpret any tip-based incentive program as credit-card-only, since cash tips are not recorded in the source data
-
----
-
-## 🖼️ Dashboard Preview
-
-The Power BI dashboard covers 5 pages, built on the three dbt mart tables:
+📊 **[Interactive Power BI Dashboard](dashboard/nyc-taxi-analysis.pbix)**
 
 ![Revenue Overview](dashboard/images/01_revenue_overview.png)
-*01 — Revenue Overview: Total trips, total revenue, average fare/tip, airport trip share*
 
-![Time Patterns](dashboard/images/02_time_patterns.png)
-*02 — Time Patterns: Hourly demand curve, running cumulative revenue, peak vs. quiet hour*
+The dashboard is organized into five pages:
 
-![Zone Analysis](dashboard/images/03_zone_analysis.png)
-*03 — Zone Analysis: Top zones by pickups and revenue, revenue rank vs. pickup rank*
-
-![Tip Analysis](dashboard/images/04_tip_analysis.png)
-*04 — Tip Analysis: Tip percentage by hour, payment type, and zone, vs. zone average*
-
-![Statistical Summary](dashboard/images/05_statistical_summary.png)
-*05 — Statistical Summary: Percentile benchmarks, correlation highlights, airport fare premium*
-
-> Dashboard files: `dashboard/nyc-taxi-analysis.pbix` (workbook) · `dashboard/nyc-taxi-analysis.pbit` (template) · `dashboard/nyc-taxi-analysis.pdf` (static export) · screenshots in `dashboard/images/`
+- **Revenue Overview** — overall trip, revenue, and fare performance
+- **Time Patterns** — hourly and daily demand trends
+- **Zone Analysis** — pickup locations, trip volume, and value
+- **Tipping Analysis** — recorded credit-card tipping behavior
+- **Statistical Validation** — tests supporting key findings
 
 ---
 
-## ▶️ Pipeline Overview
+## Project Documentation
 
-End-to-end pipeline from raw NYC TLC Parquet/CSV data through PostgreSQL, dbt, and Power BI. There is no orchestration tool — each stage runs as a sequential Python or dbt CLI command.
+This README tells the business story. The complete analytical process and supporting evidence are documented below.
 
-See the Architecture section above for the full data flow.
-
----
-
-## ⚙️ Tech Stack
-
-| Layer | Tool |
-|---|---|
-| Database | PostgreSQL — single warehouse for raw, clean, staging, and mart tables |
-| Transformation | dbt-core + dbt-postgres — staging and mart layer, schema testing |
-| ORM / DB Driver | SQLAlchemy — Python ↔ PostgreSQL connection layer |
-| Data Loading | pandas — Parquet/CSV ingestion via `to_sql` |
-| Statistical Analysis | SciPy — Pearson correlation, Shapiro-Wilk, Welch's t-test |
-| Visualization (Notebooks) | Plotly Express / Graph Objects |
-| Visualization (Dashboard) | Power BI Desktop — 5-page reporting dashboard |
-| Environment | Conda |
-
-Full design rationale → [`docs/architecture_report.md`](docs/architecture_report.md)
+| Document                                                     | What's Inside                                                  |
+| ------------------------------------------------------------ | -------------------------------------------------------------- |
+| [Requirements & Scope](docs/requirements.md)                 | Stakeholder problem, business questions, and project scope     |
+| [Technical Overview](docs/technical_overview.md)             | Architecture, pipeline, dbt models, and tech stack             |
+| [Business Insights Report](docs/business_insights_report.md) | 27 findings with supporting statistical analysis               |
+| [Data Quality Report](docs/data_quality_report.md)           | Data issues identified and cleaning decisions                  |
+| [Data Dictionary](docs/data_dictionary_report.md)            | Column definitions, tables, and field descriptions             |
+| [Architecture Report](docs/architecture_report.md)           | Detailed data flow, layered table design, and design decisions |
 
 ---
 
-## 🧠 Skills Demonstrated
+## Business Value
 
-- Designing zero-RAM SQL cleaning pipelines that filter multi-million-row datasets entirely inside the database
-- Two-layer data validation strategy — assumption testing on raw data, dbt schema testing on transformed data
-- dbt modeling with `source()`/`ref()` lineage, view vs. table materialization strategy, and window-function-driven marts
-- Statistical hypothesis testing for business decision-making (Pearson correlation, Shapiro-Wilk, Welch's t-test)
-- Optimizing BI performance using pre-aggregated marts (Power BI reads thousands of rows, never millions)
-- Reproducible, deterministic SQL-based cleaning with no imputation — invalid records are filtered, not corrected
+This project demonstrates an end-to-end analytics workflow:
 
----
+**Business Problem → Requirements → Data Validation → Analysis → Statistical Validation → Business Insights → Operational Recommendations**
 
-## 📂 Repository Structure
+Rather than treating the project as a dashboard exercise, the analysis focuses on answering a practical operational question:
 
-```
-nyc-taxi-analysis/
-│
-├── .env                          ← PostgreSQL connection config
-├── environment.yml               ← Conda environment definition
-├── requirements.txt              ← pip dependencies
-├── Makefile                      ← command shortcuts
-│
-├── data/
-│   ├── yellow_tripdata_2024-01.parquet   ← NYC TLC raw trip data
-│   └── taxi_zone_lookup.csv              ← NYC TLC zone reference table
-│
-├── src/
-│   ├── config.py                 ← get_engine() / get_default_engine() — SQLAlchemy connections
-│   ├── ingest/load_raw.py        ← Loads Parquet + CSV into PostgreSQL (trips_raw, taxi_zones)
-│   ├── preprocess/clean.py       ← Single CREATE TABLE AS SELECT → trips_clean; zone patching
-│   ├── validation/assumption_test.py  ← 29 business rule tests, saves JSON log to logs/
-│   └── tests/test_connection.py  ← Basic DB connectivity check
-│
-├── dbt/nyc_taxi/
-│   ├── dbt_project.yml           ← Staging: view | Marts: table
-│   ├── models/
-│   │   ├── staging/
-│   │   │   ├── sources.yml       ← Declares trips_clean, taxi_zones as sources
-│   │   │   ├── stg_trips.sql     ← Renames columns from trips_clean
-│   │   │   └── stg_trips.yml     ← 5 not_null tests + 1 accepted_values test
-│   │   └── marts/
-│   │       ├── mart_hourly_trips.sql       ← Hourly volume/revenue + running total
-│   │       ├── mart_zone_performance.sql   ← Zone-level pickups/revenue + rankings
-│   │       ├── mart_tip_analysis.sql       ← Tip behavior by hour/day/payment/zone
-│   │       └── marts.yml                   ← not_null + unique tests
-│   └── target/                   ← dbt-generated compiled SQL, docs, manifest
-│
-├── notebooks/
-│   ├── 00_explore.ipynb
-│   ├── 01_profile.ipynb
-│   ├── 02_cleaning.ipynb
-│   ├── 03_revenue_analysis.ipynb
-│   ├── 04_time_analysis.ipynb
-│   ├── 05_zone_analysis.ipynb
-│   ├── 06_tip_analysis.ipynb
-│   └── 07_statistical_analysis.ipynb
-│
-├── logs/
-│   └── assumption_tests/         ← JSON run logs from validation/assumption_test.py
-│
-├── dashboard/
-│   ├── nyc-taxi-analysis.pbix    ← Power BI workbook
-│   ├── nyc-taxi-analysis.pbit    ← Power BI template (no embedded data)
-│   ├── nyc-taxi-analysis.pdf     ← Static dashboard export
-│   ├── dashboard notes.txt
-│   └── images/                   ← 5 dashboard page screenshots
-│
-├── annotations/                  ← dbt learning summary, Power BI guide, project notes
-│
-└── docs/
-    ├── architecture_report.md
-    ├── business_insights_report.md
-    ├── data_dictionary_report.md
-    └── data_quality_report.md
-```
+> _How can a taxi fleet use historical trip data to make better driver positioning decisions?_
 
 ---
 
-## 🚀 Setup & Running the Pipeline
-
-**Prerequisites:** Python 3.11 (Miniconda) · PostgreSQL · Power BI Desktop
-
-```bash
-git clone https://github.com/<your-username>/nyc-taxi-analysis.git
-cd nyc-taxi-analysis
-conda env create -f environment.yml
-conda activate nyc-taxi
-cp .env.example .env                    # add PostgreSQL credentials
-
-# 1. Load raw data into PostgreSQL
-python -m src.ingest.load_raw
-
-# 2. Validate raw data against 29 business rules
-python -m src.validation.assumption_test
-
-# 3. Clean data (single SQL pass, builds trips_clean)
-python -m src.preprocess.clean
-
-# 4. Build and test the dbt staging + mart layer
-cd dbt/nyc_taxi
-dbt run
-dbt test
-dbt docs generate     # optional — view lineage graph
-
-# 5. Open notebooks/*.ipynb for statistical analysis,
-#    or refresh nyc-taxi-analysis.pbix in Power BI Desktop
-```
-
-There is no single entry-point command — each stage is run independently in sequence, which is appropriate at this project's scale (single monthly dataset, no scheduled re-runs).
-
----
-
-## 📄 Documentation
-
-| Document | Description |
-|---|---|
-| [Architecture](docs/architecture_report.md) | End-to-end data flow, layered table design, design decisions |
-| [Data Dictionary](docs/data_dictionary_report.md) | Every column across raw, cleaned, staging, and mart tables |
-| [Data Quality](docs/data_quality_report.md) | Null analysis, cleaning rules, 29 assumption test results, known issues |
-| [Business Questions](docs/business_insights_report.md) | 27 analytical findings mapped to notebooks and statistical tests |
-
----
-
-## 🔍 How to Explore This Project
-
-1. **Start with Key Insights** — business findings at a glance
-2. **Read `docs/business_insights_report.md`** — 27 findings with statistical evidence and interpretation
-3. **Open `notebooks/03` → `07`** — revenue, time, zone, tip, and statistical analysis in full
-4. **Review `dbt/nyc_taxi/models/`** — staging and mart modeling logic
-5. **Open the Power BI dashboard** (`dashboard/nyc-taxi-analysis.pbix`) — final BI output
-
----
-
-## Data Sources
-
-| Dataset | Source |
-|---|---|
-| NYC TLC Yellow Taxi Trip Records (Jan 2024) | [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) |
-| NYC TLC Taxi Zone Lookup Table | [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) |
-
----
-
-## Lessons Learned
-
-- **SQL-side filtering eliminates the memory ceiling that pandas-based cleaning runs into** — a single `CREATE TABLE AS SELECT` filters ~2.96M rows with Python's memory footprint staying flat
-- **Two independent validation layers catch different failure classes** — assumption tests answer "is the raw data trustworthy?" while dbt schema tests answer "did the transformation preserve its invariants?"
-- **No imputation is the safer default for financial data** — filtering invalid rows rather than guessing values avoids quietly biasing revenue and tipping metrics
-- **Pre-aggregating to mart tables before connecting a BI tool is what actually makes dashboards fast** — Power BI reads thousands of rows across 3 marts, never the ~2.6M-row trip grain
-- **Median and percentile metrics tell a more honest story than averages** for right-skewed fare and distance data
-- **A dataset without a unique row identifier forces pragmatic tradeoffs** — composite-key duplicate detection can flag but not safely resolve ambiguous duplicates
-
----
-
-<details>
-<summary>🔧 Extension Opportunities</summary>
-
-- Extend the analysis window beyond a single month to study seasonal and year-over-year demand trends
-- Add a weather data join to test correlation between precipitation/temperature and trip demand or duration
-- Build a demand-forecasting model (e.g. Prophet or gradient boosting) on the hourly mart for short-term positioning predictions
-- Introduce a lightweight orchestration layer (cron or Airflow) for recurring monthly TLC data drops
-- Resolve duplicate-row ambiguity by sourcing or reconstructing a unique trip identifier where TLC metadata allows
-
-</details>
-
----
-
-## Full Project Availability
-
-This repository showcases the core architecture, methodology, and selected outputs of the project.
-
-The complete implementation is maintained in a private repository because it contains proprietary work, large datasets, or materials that cannot be shared publicly.
-
-Recruiters and hiring managers interested in reviewing the full project may contact me via LinkedIn or email to arrange access or a walkthrough.
+_Built as a portfolio project simulating a real NYC Yellow Taxi operations analytics engagement — from stakeholder problem definition through data validation, analysis, and data-backed recommendations._

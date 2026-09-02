@@ -2,7 +2,7 @@
 
 **Project:** NYC Yellow Taxi Analytics  
 **Dataset:** NYC Yellow Taxi trips, January 2024  
-**Notebooks:** 00 Explore · 01 Profile · 02 Cleaning · 03 Revenue Analysis · 04 Time Analysis · 05 Zone Analysis · 06 Tip Analysis · 07 Statistical Analysis  
+**Notebooks:** 00 Explore · 01 Profile · 02 Cleaning · 03 Revenue Analysis · 04 Time Analysis · 05 Zone Analysis · 06 Tip Analysis · 07 Statistical Analysis
 
 ---
 
@@ -20,7 +20,7 @@ Before diving into individual questions, three findings recur throughout this an
 
 Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 
-- Over 2.3 million trips were completed, generating substantial total revenue for the month.
+- Over 2.71 million trips were completed, generating substantial total revenue for the month.
 - Fare and tip distributions are right-skewed; the median fare is lower than the mean due to a tail of high-value airport and long-distance trips.
 - Trip demand peaks sharply in the evening and drops to a trough in the early morning hours, with a peak-to-trough ratio exceeding 5×.
 - Manhattan dominates both pickup volume and revenue, accounting for the overwhelming majority of all borough activity.
@@ -44,7 +44,7 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 
 ## Analysis Scope
 
-- **Trips analysed:** ~2.3 million (after cleaning)
+- **Trips analysed:** ~2.71 million (after cleaning)
 - **Period:** January 2024
 - **Geographic coverage:** NYC Yellow Taxi zones
 - **Excluded records:**
@@ -61,20 +61,20 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 
 ## Key Metrics
 
-| Metric | Value |
-|--------|-------|
-| Month Analysed | January 2024 |
-| Raw Trips | ~2.4 million |
-| Clean Trips | ~2.3 million |
-| Retention Rate | ~87% |
-| Avg Fare | Approx. $14–$18 (right-skewed; see notebook 07) |
-| Avg Tip (CC only) | Varies by zone and hour (see notebook 06) |
-| Airport Trip Share | Minority segment; significantly higher fares |
-| Dominant Borough | Manhattan |
-| Dominant Payment | Credit Card |
-| Peak Hour | Evening (see notebook 04) |
-| Quietest Hour | ~4:00–5:00 AM |
-| Fare IQR Outliers | ~5–10% of trips |
+| Metric             | Value                                           |
+| ------------------ | ----------------------------------------------- |
+| Month Analysed     | January 2024                                    |
+| Raw Trips          | 2,964,624                                       |
+| Clean Trips        | 2,713,563                                       |
+| Retention Rate     | ~91.5%                                          |
+| Avg Fare           | Approx. $14–$18 (right-skewed; see notebook 07) |
+| Avg Tip (CC only)  | Varies by zone and hour (see notebook 06)       |
+| Airport Trip Share | Minority segment; significantly higher fares    |
+| Dominant Borough   | Manhattan                                       |
+| Dominant Payment   | Credit Card                                     |
+| Peak Hour          | Evening (see notebook 04)                       |
+| Quietest Hour      | ~4:00–5:00 AM                                   |
+| Fare IQR Outliers  | ~5–10% of trips                                 |
 
 ---
 
@@ -90,7 +90,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 1. What Is the Overall Revenue and Trip Volume for January 2024?
-*(Notebook 03 — § 1)*
+
+_(Notebook 03 — § 1)_
 
 **Question:** What are the headline KPIs for NYC Yellow Taxi in January 2024?
 
@@ -101,7 +102,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 2. How Does Trip Demand Vary by Hour of Day?
-*(Notebook 03 — § 2 · Notebook 04 — § 2)*
+
+_(Notebook 03 — § 2 · Notebook 04 — § 2)_
 
 **Question:** When is demand highest, and how much quieter is the slowest hour compared to the peak?
 
@@ -112,7 +114,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 3. How Does Revenue Accumulate Through the Day?
-*(Notebook 03 — § 3 · Notebook 04 — § 5)*
+
+_(Notebook 03 — § 3 · Notebook 04 — § 5)_
 
 **Question:** By what time of day has half of total daily revenue been earned?
 
@@ -123,7 +126,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 4. Which Payment Methods Dominate, and How Do They Differ?
-*(Notebook 03 — § 4)*
+
+_(Notebook 03 — § 4)_
 
 **Question:** How is trip share distributed across payment types, and how does tipping behaviour differ by payment method?
 
@@ -134,7 +138,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 5. How Do Airport Trips Compare to Regular Trips?
-*(Notebook 03 — § 5)*
+
+_(Notebook 03 — § 5)_
 
 **Question:** Do airport trips differ meaningfully from regular trips in fare, tip, and distance?
 
@@ -145,7 +150,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 6. Which Days of the Week Generate the Most Trips and Revenue?
-*(Notebook 03 — § 6)*
+
+_(Notebook 03 — § 6)_
 
 **Question:** How does trip volume and revenue vary across the days of the week?
 
@@ -156,7 +162,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 7. When Is the Busiest Hour, and How Much Quieter Is the Slowest Hour?
-*(Notebook 04 — § 2)*
+
+_(Notebook 04 — § 2)_
 
 **Question:** What is the peak hour for NYC Yellow Taxi demand in January 2024, and how much larger is it than the quietest hour?
 
@@ -167,7 +174,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 8. How Does Demand Change Hour over Hour? (LAG Analysis)
-*(Notebook 04 — § 4)*
+
+_(Notebook 04 — § 4)_
 
 **Question:** At which transitions does demand rise or fall most sharply?
 
@@ -178,7 +186,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 9. How Does Average Trip Speed Change by Hour? (Traffic Pattern)
-*(Notebook 04 — § 6)*
+
+_(Notebook 04 — § 6)_
 
 **Question:** Does average trip speed decline during peak hours, confirming traffic congestion as a demand-adjacent effect?
 
@@ -189,7 +198,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 10. Do Trips Get Longer or Shorter at Different Hours?
-*(Notebook 04 — § 7)*
+
+_(Notebook 04 — § 7)_
 
 **Question:** How do average trip duration and distance vary across hours of the day?
 
@@ -200,7 +210,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 11. Which Pickup Zones Generate the Highest Trip Volume?
-*(Notebook 05 — § 2)*
+
+_(Notebook 05 — § 2)_
 
 **Question:** Which NYC taxi zones are the most active pickup locations in January 2024?
 
@@ -211,7 +222,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 12. Which Zones Rank Highest by Revenue, and Do They Match Volume Leaders?
-*(Notebook 05 — § 3)*
+
+_(Notebook 05 — § 3)_
 
 **Question:** Do the busiest pickup zones also generate the most revenue, or do some zones over- or under-perform relative to their volume rank?
 
@@ -222,7 +234,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 13. How Is Trip Demand Distributed Across Boroughs?
-*(Notebook 05 — § 4)*
+
+_(Notebook 05 — § 4)_
 
 **Question:** What share of pickups and revenue does each NYC borough contribute?
 
@@ -233,7 +246,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 14. What Are the Most Common Routes?
-*(Notebook 05 — § 5)*
+
+_(Notebook 05 — § 5)_
 
 **Question:** Which origin-to-destination zone pairs are travelled most frequently, and what is the average fare per route?
 
@@ -244,7 +258,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 15. Which Pickup Zones Command the Highest Average Fares?
-*(Notebook 05 — § 6)*
+
+_(Notebook 05 — § 6)_
 
 **Question:** Among zones with meaningful volume (at least 100 trips), which pickup zones produce the highest average fare per trip?
 
@@ -255,7 +270,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 16. How Does Tipping Behaviour Differ Between Credit Card and Cash?
-*(Notebook 06 — § 2)*
+
+_(Notebook 06 — § 2)_
 
 **Question:** Does payment method influence how generously passengers tip?
 
@@ -266,7 +282,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 17. Does Time of Day Influence Tipping Generosity?
-*(Notebook 06 — § 3)*
+
+_(Notebook 06 — § 3)_
 
 **Question:** Do passengers tip more generously at certain hours of the day?
 
@@ -277,7 +294,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 18. Which Zones Have the Highest and Lowest Average Tip Percentages?
-*(Notebook 06 — § 4)*
+
+_(Notebook 06 — § 4)_
 
 **Question:** Do some pickup zones consistently produce higher tip percentages than others?
 
@@ -288,7 +306,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 19. Is There a Statistically Significant Correlation Between Trip Distance and Tip Percentage?
-*(Notebook 06 — § 5)*
+
+_(Notebook 06 — § 5)_
 
 **Question:** Do longer trips produce higher tip percentages, or does tip percentage decline with distance?
 
@@ -299,7 +318,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 20. Which Zones Tip Above or Below Their Own Zone Average?
-*(Notebook 06 — § 6)*
+
+_(Notebook 06 — § 6)_
 
 **Question:** Within each zone, do some trip subsets tip materially above or below the zone-level norm?
 
@@ -310,7 +330,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 21. Does Day of Week Affect Average Tip Percentage?
-*(Notebook 06 — § 7)*
+
+_(Notebook 06 — § 7)_
 
 **Question:** Are weekend tips higher than weekday tips, or does tip percentage remain stable across the week?
 
@@ -321,18 +342,20 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 22. What Does the Fare Amount Distribution Look Like, and How Many Trips Are Outliers?
-*(Notebook 07 — § 2)*
+
+_(Notebook 07 — § 2)_
 
 **Question:** How is fare amount distributed, and what fraction of trips fall outside the IQR-defined normal range?
 
-**Finding:** IQR outlier detection was computed in SQL on the full dataset. Q1, Q3, IQR, lower fence (Q1 − 1.5×IQR), and upper fence (Q3 + 1.5×IQR) are reported alongside mean and median fare. The outlier count and percentage are derived from a SQL filter against the full 2.71M trips.
+**Finding:** IQR outlier detection was computed in SQL on the full dataset. Q1, Q3, IQR, lower fence (Q1 − 1.5×IQR), and upper fence (Q3 + 1.5×IQR) are reported alongside mean and median fare. The outlier count and percentage are derived from a SQL filter against the full 2,713,563 cleaned trips.
 
 **Interpretation:** The mean exceeds the median, confirming right skew. IQR outlier detection captures approximately 5–10% of trips as statistical outliers — mostly high-fare airport and long-distance trips. These are real trips, not data errors; they are retained in the dataset but treated carefully in average calculations.
 
 ---
 
 ## 23. How Does Z-Score Outlier Detection Compare to IQR?
-*(Notebook 07 — § 3)*
+
+_(Notebook 07 — § 3)_
 
 **Question:** Does Z-score detection identify the same outliers as IQR, and which method is preferred for skewed fare data?
 
@@ -343,9 +366,10 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 24. What Are the Percentile Benchmarks for Fare, Distance, and Tip?
-*(Notebook 07 — § 4)*
 
-**Question:** What do the P50, P75, P90, P95, and P99 values look like for fare amount, trip distance, and tip amount across the full 2.3 million trips?
+_(Notebook 07 — § 4)_
+
+**Question:** What do the P50, P75, P90, P95, and P99 values look like for fare amount, trip distance, and tip amount across the full 2.71 million trips?
 
 **Finding:** Percentile analysis was computed in SQL using `PERCENTILE_CONT` on the full cleaned dataset. A summary table of P50/P75/P90/P95/P99 is produced for all three metrics.
 
@@ -354,7 +378,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 25. How Are Key Trip Metrics Correlated with Each Other?
-*(Notebook 07 — § 5)*
+
+_(Notebook 07 — § 5)_
 
 **Question:** Which trip metrics are most strongly correlated, and which are independent?
 
@@ -362,31 +387,32 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 
 ### Strongest Correlations with Fare Amount
 
-| Rank | Feature | Direction | Notes |
-|------|---------|-----------|-------|
-| 1 | `total_amount` | Positive | Fare is the primary component of total amount |
-| 2 | `trip_distance` | Positive | Longer trips cost more — metered relationship |
-| 3 | `trip_duration_min` | Positive | Time component of metered fare |
-| 4 | `tip_amount` | Positive | Higher fares attract higher absolute tips |
-| 5 | `speed_mph` | Mixed | Indirect — slower trips in congestion run meter longer |
-| 6 | `passenger_count` | Weak | Passenger count has little effect on metered fare |
-| 7 | `tip_pct` | Weak | Tip percentage is largely independent of fare level |
+| Rank | Feature             | Direction | Notes                                                  |
+| ---- | ------------------- | --------- | ------------------------------------------------------ |
+| 1    | `total_amount`      | Positive  | Fare is the primary component of total amount          |
+| 2    | `trip_distance`     | Positive  | Longer trips cost more — metered relationship          |
+| 3    | `trip_duration_min` | Positive  | Time component of metered fare                         |
+| 4    | `tip_amount`        | Positive  | Higher fares attract higher absolute tips              |
+| 5    | `speed_mph`         | Mixed     | Indirect — slower trips in congestion run meter longer |
+| 6    | `passenger_count`   | Weak      | Passenger count has little effect on metered fare      |
+| 7    | `tip_pct`           | Weak      | Tip percentage is largely independent of fare level    |
 
 **Interpretation:** Fare is mechanically linked to distance and duration (metered pricing), so those correlations are expected. The weak correlation between fare level and tip percentage confirms that high-fare passengers do not systematically tip higher as a percentage — tipping behaviour is more influenced by context than bill size.
 
 ---
 
 ## 26. Is the Difference Between Airport and Regular Fares Statistically Significant?
-*(Notebook 07 — § 6)*
+
+_(Notebook 07 — § 6)_
 
 **Question:** Can we reject the null hypothesis that airport and regular trip fares are equal?
 
 **Finding:** Welch's t-test (unequal variances) was performed using SQL-computed means and standard deviations for airport and regular trip groups across the full dataset. The t-statistic substantially exceeds 1.96.
 
-| Group | N | Mean Fare | Std Dev |
-|-------|---|-----------|---------|
-| Airport | — | Higher | — |
-| Regular | — | Lower | — |
+| Group   | N   | Mean Fare | Std Dev |
+| ------- | --- | --------- | ------- |
+| Airport | —   | Higher    | —       |
+| Regular | —   | Lower     | —       |
 
 **H0:** Airport and regular fares are equal.  
 **H1:** Airport fares are significantly higher.  
@@ -397,7 +423,8 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 ---
 
 ## 27. Is Trip Distance Normally Distributed?
-*(Notebook 07 — § 7)*
+
+_(Notebook 07 — § 7)_
 
 **Question:** Does trip distance follow a normal distribution, and what does the shape tell us about rider behaviour?
 
@@ -409,18 +436,18 @@ Analysis of NYC Yellow Taxi trips for January 2024 shows that:
 
 ## Statistical Test Summary
 
-| Test | Hypothesis Tested | Sample / Variables | Result | Interpretation |
-|------|------------------|--------------------|--------|----------------|
-| Pearson correlation | Linear relationship between distance and tip % | 10K CC trip sample | Reported in notebook 06 | Weak positive correlation; not the dominant tipping driver |
-| Pearson correlation matrix | Pairwise correlations across trip metrics | 100K sample | fare/distance/duration strongly correlated; tip_pct independent | Distance and duration drive fare; tip percentage is context-driven |
-| IQR outlier detection | Identifying fare outliers | Full 2.71M trips via SQL | ~5–10% outliers | IQR preferred over Z-score for skewed data |
-| Z-score outlier detection | Identifying fare outliers (alternate method) | 100K sample | Fewer outliers than IQR | Z-score underestimates outlier boundary for skewed distributions |
-| Welch's t-test | Are airport trip fares higher than regular trip fares? | Full dataset aggregates | ✅ p < 0.05 — REJECT H0 | Airport fares are statistically significantly higher |
-| Shapiro-Wilk | Is trip distance normally distributed? | 500-row sample | ❌ Not normal (p < 0.05) | Right-skewed; most trips short, long tail of outliers |
+| Test                       | Hypothesis Tested                                      | Sample / Variables       | Result                                                          | Interpretation                                                     |
+| -------------------------- | ------------------------------------------------------ | ------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Pearson correlation        | Linear relationship between distance and tip %         | 10K CC trip sample       | Reported in notebook 06                                         | Weak positive correlation; not the dominant tipping driver         |
+| Pearson correlation matrix | Pairwise correlations across trip metrics              | 100K sample              | fare/distance/duration strongly correlated; tip_pct independent | Distance and duration drive fare; tip percentage is context-driven |
+| IQR outlier detection      | Identifying fare outliers                              | Full 2.71M trips via SQL | ~5–10% outliers                                                 | IQR preferred over Z-score for skewed data                         |
+| Z-score outlier detection  | Identifying fare outliers (alternate method)           | 100K sample              | Fewer outliers than IQR                                         | Z-score underestimates outlier boundary for skewed distributions   |
+| Welch's t-test             | Are airport trip fares higher than regular trip fares? | Full dataset aggregates  | ✅ p < 0.05 — REJECT H0                                         | Airport fares are statistically significantly higher               |
+| Shapiro-Wilk               | Is trip distance normally distributed?                 | 500-row sample           | ❌ Not normal (p < 0.05)                                        | Right-skewed; most trips short, long tail of outliers              |
 
 All tests used α = 0.05 significance level.
 
-> Due to the large sample size (~2.3 million trips), even small differences may achieve statistical significance. Findings should be interpreted alongside practical effect size and business relevance.
+> Due to the large sample size (~2.71 million trips), even small differences may achieve statistical significance. Findings should be interpreted alongside practical effect size and business relevance.
 
 ---
 
@@ -447,4 +474,4 @@ Tipping behaviour is payment-method-constrained in this dataset — cash tip abs
 
 ---
 
-*Generated from: `00_explore.ipynb`, `01_profile.ipynb`, `02_cleaning.ipynb`, `03_revenue_analysis.ipynb`, `04_time_analysis.ipynb`, `05_zone_analysis.ipynb`, `06_tip_analysis.ipynb`, `07_statistical_analysis.ipynb`*
+_Generated from: `00_explore.ipynb`, `01_profile.ipynb`, `02_cleaning.ipynb`, `03_revenue_analysis.ipynb`, `04_time_analysis.ipynb`, `05_zone_analysis.ipynb`, `06_tip_analysis.ipynb`, `07_statistical_analysis.ipynb`_

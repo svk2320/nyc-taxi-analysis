@@ -10,7 +10,7 @@
 
 ## Data Quality Summary
 
-- ~3M raw rows → ~2.71M cleaned rows (~13% filtered out)
+- 2,964,624 raw rows → 2,713,563 cleaned rows (~8.5% filtered out)
 - Major data quality issues addressed:
   - Invalid timestamps (some records dated as far back as 2002)
   - Unrealistic speeds and trip durations
@@ -125,7 +125,7 @@ Built by `src/preprocess/clean.py` using a single `CREATE TABLE AS SELECT` — a
 
 **Grain:** One row per valid taxi trip in January 2024.
 
-**Rows retained:** ~2.71M (out of ~3M raw rows — see cleaning rules below).
+**Rows retained:** 2,713,563 (out of 2,964,624 raw rows — see cleaning rules below).
 
 **Source tables:** `trips_raw` LEFT JOIN `taxi_zones` (pickup) LEFT JOIN `taxi_zones` (dropoff)
 
